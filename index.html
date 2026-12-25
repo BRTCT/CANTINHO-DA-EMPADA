@@ -1631,7 +1631,7 @@ section>h2{margin:32px 0 14px}
       });
     }}>
       <h2>Acesso do CEO</h2>${aj.trocar && fe`<p class="nota">Você ainda usa a senha inicial. Troque para proteger os dados dos clientes.</p>`}${senha("user", "Usuário", "username")}${senha("old", "Senha atual", "current-password")}${senha("key", "Nova senha", "new-password")}${senha("rep", "Repita a nova senha", "new-password")}<button class="btn cheio" disabled=${ocupado}>Salvar acesso</button></form>
-    <div class="bloco"><h2>Pix com confirmação automática</h2>${aj.mp ? fe`<p class="pago"><${I2} n="certo"/>Mercado Pago conectado</p><p>Quando o cliente paga, o pedido muda para pago sozinho.</p><button class="link" onClick=${() => rodar(async () => {
+    <div class="bloco"><h2>Pix com confirmação automática</h2>${aj.mp ? fe`<p class="pago"><${I2} n="certo"/>Mercado Pago conectado</p><p>Quando o cliente paga, o pedido muda para pago sozinho.</p>${aj.mpErro && fe`<p class="nota">O Mercado Pago recusou o último Pix, em ${data(aj.mpErro.at)} às ${hora(aj.mpErro.at)}. Resposta: ${aj.mpErro.msg}</p>`}<button class="link" onClick=${() => rodar(async () => {
       await api("PUT", "ceo/mercadopago", { token: "" });
       await lerAj();
       aviso("Mercado Pago desconectado");
